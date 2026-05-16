@@ -1,0 +1,7 @@
+name = "algoro-web"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "algoro-waitlist"
+database_id = "PASTE_YOUR_DATABASE_ID_HERE"

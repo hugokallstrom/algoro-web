@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS waitlist (
+  id           INTEGER PRIMARY KEY AUTOINCREMENT,
+  email        TEXT UNIQUE NOT NULL,
+  signed_up_at TEXT NOT NULL
+);

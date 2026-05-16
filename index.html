@@ -571,17 +571,40 @@
   </footer>
 
   <script>
-    function handleSignup() {
+    async function handleSignup() {
       const input = document.getElementById('emailInput');
+      const btn = input.parentElement.querySelector('.btn');
       const success = document.getElementById('successMsg');
       const email = input.value.trim();
+
       if (!email || !email.includes('@')) {
         input.style.outline = '1px solid #fff';
         setTimeout(() => input.style.outline = '', 800);
         return;
       }
-      input.parentElement.style.display = 'none';
-      success.style.display = 'block';
+
+      btn.textContent = '...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+
+        if (res.ok) {
+          input.parentElement.style.display = 'none';
+          success.style.display = 'block';
+        } else {
+          throw new Error();
+        }
+      } catch {
+        btn.textContent = 'Try again';
+        btn.disabled = false;
+        input.style.outline = '1px solid #fff';
+        setTimeout(() => input.style.outline = '', 800);
+      }
     }
 
     document.getElementById('emailInput').addEventListener('keydown', e => {
